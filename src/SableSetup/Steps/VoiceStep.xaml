@@ -1,0 +1,60 @@
+<UserControl x:Class="SableSetup.Steps.VoiceStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="32,28,32,28">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel>
+      <Grid>
+        <TextBlock Text="Voice Engine Setup" FontSize="20" FontWeight="SemiBold" Foreground="#E8E2D6"/>
+        <TextBlock Text="Step 2 of 4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" Foreground="#6F6A62"/>
+      </Grid>
+      <Border Height="1" Background="#34322C" Margin="0,14,0,14"/>
+      <TextBlock TextWrapping="Wrap"
+                 Foreground="#8C867C"
+                 FontSize="14"
+                 LineHeight="21"
+                 Text="Choose how Sable speaks. Every PC balances VRAM, RAM, and CPU differently — run Diagnostics to measure speed vs. resource load so Sable stays crisp without lagging your games or code builds."/>
+
+      <Grid Margin="0,18,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="12"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="12"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name="NanoCard" Grid.Column="0" Style="{x:Null}" CornerRadius="16" Padding="14,14,14,12" Cursor="Hand" MouseLeftButtonUp="Nano_Click" Tag="Nano"/>
+        <Border x:Name="TurboCard" Grid.Column="2" CornerRadius="16" Padding="14,14,14,12" Cursor="Hand" MouseLeftButtonUp="Turbo_Click"/>
+        <Border x:Name="OriginalCard" Grid.Column="4" CornerRadius="16" Padding="14,14,14,12" Cursor="Hand" MouseLeftButtonUp="Original_Click"/>
+      </Grid>
+    </StackPanel>
+
+    <Grid Grid.Row="1" Margin="0,16,0,0">
+      <TextBlock x:Name="DiagLine"
+                 Text="Diagnostics: not run"
+                 VerticalAlignment="Center"
+                 Margin="0,0,300,0"
+                 FontSize="12"
+                 Foreground="#8C867C"
+                 TextTrimming="CharacterEllipsis"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="DiagButton"
+                Content="Run Diagnostics"
+                Style="{StaticResource GhostPill}"
+                Margin="0,0,10,0"
+                AutomationProperties.AutomationId="diagnostics"
+                Click="Diag_Click"/>
+        <Button x:Name="ContinueButton"
+                Content="Continue  →"
+                Style="{StaticResource PrimaryPill}"
+                IsDefault="True"
+                AutomationProperties.AutomationId="continue"
+                Click="Continue_Click"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

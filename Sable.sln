@@ -1,0 +1,29 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SableSetup", "src\SableSetup\SableSetup.csproj", "{7C2A1E4B-9F0D-4C3A-8B21-6D5E4F3A2B10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SableUpdater", "src\SableUpdater\SableUpdater.csproj", "{8D3B2F5C-A01E-4D4B-9C32-7E6F5A4B3C21}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sable.Setup", "src\Sable.Setup\Sable.Setup.csproj", "{9E4C306D-B12F-4E5C-AD43-8F706B5C4D32}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7C2A1E4B-9F0D-4C3A-8B21-6D5E4F3A2B10}.Debug|x64.ActiveCfg = Debug|x64
+		{7C2A1E4B-9F0D-4C3A-8B21-6D5E4F3A2B10}.Debug|x64.Build.0 = Debug|x64
+		{7C2A1E4B-9F0D-4C3A-8B21-6D5E4F3A2B10}.Release|x64.ActiveCfg = Release|x64
+		{7C2A1E4B-9F0D-4C3A-8B21-6D5E4F3A2B10}.Release|x64.Build.0 = Release|x64
+		{8D3B2F5C-A01E-4D4B-9C32-7E6F5A4B3C21}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8D3B2F5C-A01E-4D4B-9C32-7E6F5A4B3C21}.Debug|x64.Build.0 = Debug|Any CPU
+		{8D3B2F5C-A01E-4D4B-9C32-7E6F5A4B3C21}.Release|x64.ActiveCfg = Release|Any CPU
+		{8D3B2F5C-A01E-4D4B-9C32-7E6F5A4B3C21}.Release|x64.Build.0 = Release|Any CPU
+		{9E4C306D-B12F-4E5C-AD43-8F706B5C4D32}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9E4C306D-B12F-4E5C-AD43-8F706B5C4D32}.Debug|x64.Build.0 = Debug|Any CPU
+		{9E4C306D-B12F-4E5C-AD43-8F706B5C4D32}.Release|x64.ActiveCfg = Release|Any CPU
+		{9E4C306D-B12F-4E5C-AD43-8F706B5C4D32}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

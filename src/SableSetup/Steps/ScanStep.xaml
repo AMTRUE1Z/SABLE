@@ -1,0 +1,82 @@
+<UserControl x:Class="SableSetup.Steps.ScanStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="32,28,32,28">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel>
+      <Grid>
+        <TextBlock Text="PC Context Scan" FontSize="20" FontWeight="SemiBold" Foreground="#E8E2D6"/>
+        <TextBlock Text="Step 3 of 4" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" Foreground="#6F6A62"/>
+      </Grid>
+      <Border Height="1" Background="#34322C" Margin="0,14,0,14"/>
+      <TextBlock TextWrapping="Wrap"
+                 Foreground="#8C867C"
+                 FontSize="14"
+                 LineHeight="21"
+                 Text="Let Sable index your environment so its MCP tools know where your games, apps, and coding workspaces live."/>
+
+      <StackPanel Margin="0,12,0,0">
+        <CheckBox x:Name="SteamBox" Style="{StaticResource ScanCheck}" IsChecked="True">
+          <StackPanel>
+            <TextBlock Text="Steam &amp; Game Libraries" Foreground="#E8E2D6"/>
+            <TextBlock Text="vdf/acf manifests" FontSize="12" Foreground="#6F6A62"/>
+          </StackPanel>
+        </CheckBox>
+        <CheckBox x:Name="AppsBox" Style="{StaticResource ScanCheck}" IsChecked="True">
+          <StackPanel>
+            <TextBlock Text="Installed Apps" Foreground="#E8E2D6"/>
+            <TextBlock Text="Registry + Start Menu shortcuts" FontSize="12" Foreground="#6F6A62"/>
+          </StackPanel>
+        </CheckBox>
+        <CheckBox x:Name="ToolsBox" Style="{StaticResource ScanCheck}" IsChecked="True">
+          <StackPanel>
+            <TextBlock Text="Coding Toolchain &amp; Repos" Foreground="#E8E2D6"/>
+            <TextBlock Text="git, node, python, VS Code, IDEs" FontSize="12" Foreground="#6F6A62"/>
+          </StackPanel>
+        </CheckBox>
+        <CheckBox x:Name="DevicesBox" Style="{StaticResource ScanCheck}" IsChecked="True">
+          <StackPanel>
+            <TextBlock Text="Audio &amp; Display Devices" Foreground="#E8E2D6"/>
+            <TextBlock Text="Mics, speakers, monitor layout" FontSize="12" Foreground="#6F6A62"/>
+          </StackPanel>
+        </CheckBox>
+      </StackPanel>
+
+      <Border Margin="0,14,0,0" Padding="14,12" CornerRadius="12" Background="#1A1916" BorderBrush="#34322C" BorderThickness="1">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="BarTrack" Height="8" CornerRadius="4" Background="#34322C" VerticalAlignment="Center" SizeChanged="BarTrack_SizeChanged">
+              <Border x:Name="BarFill" HorizontalAlignment="Left" Width="0" CornerRadius="4" Background="#E8E2D6"/>
+            </Border>
+            <TextBlock x:Name="PercentLabel" Grid.Column="1" Text="0%" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#8C867C"/>
+          </Grid>
+          <TextBlock x:Name="IndexedLabel" Margin="0,10,0,0" FontSize="13" Foreground="#C8C2B6" Text="Indexed: waiting to scan"/>
+          <TextBlock x:Name="DetailLabel" Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" Text=""/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button x:Name="ScanButton"
+              Content="Scan PC"
+              Style="{StaticResource GhostPill}"
+              Margin="0,0,10,0"
+              AutomationProperties.AutomationId="scan"
+              Click="Scan_Click"/>
+      <Button x:Name="ContinueButton"
+              Content="Continue  →"
+              Style="{StaticResource PrimaryPill}"
+              IsDefault="True"
+              AutomationProperties.AutomationId="continue"
+              Click="Continue_Click"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

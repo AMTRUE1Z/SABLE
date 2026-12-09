@@ -1,0 +1,33 @@
+<UserControl x:Class="SableSetup.Steps.ChatStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <TextBox x:Name="Input"
+               MinHeight="36"
+               AcceptsReturn="True"
+               TextWrapping="Wrap"
+               VerticalScrollBarVisibility="Auto"
+               Background="#1A1916"
+               Foreground="#E8E2D6"
+               CaretBrush="#E8E2D6"
+               BorderBrush="#3A3832"
+               Padding="10,8"
+               FontSize="14"
+               KeyDown="Input_KeyDown"/>
+      <Button Grid.Column="1"
+              Content="Send"
+              Margin="8,0,0,0"
+              VerticalAlignment="Bottom"
+              Style="{StaticResource PrimaryPill}"
+              Click="Send_Click"/>
+    </Grid>
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="Thread" Margin="0,0,8,0"/>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

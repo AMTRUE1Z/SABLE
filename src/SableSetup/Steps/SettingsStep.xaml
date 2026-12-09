@@ -1,0 +1,82 @@
+<UserControl x:Class="SableSetup.Steps.SettingsStep"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel>
+    <TextBlock Text="Settings" FontSize="20" FontWeight="SemiBold" Foreground="#E8E2D6"/>
+    <Border Height="1" Background="#34322C" Margin="0,14,0,14"/>
+    <TextBlock TextWrapping="Wrap"
+               Foreground="#8C867C"
+               FontSize="14"
+               LineHeight="21"
+               Text="Choose how Sable sits on this PC. Changes are saved on this machine."/>
+
+    <Border Margin="0,16,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916">
+      <Grid>
+        <StackPanel Margin="0,0,140,0">
+          <TextBlock Text="Push to talk" Foreground="#E8E2D6" FontSize="14"/>
+          <TextBlock Text="Hold to talk to Sable. A marker appears at the bottom of the main screen." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button x:Name="PttBind"
+                Content="Right Ctrl"
+                Style="{StaticResource GhostPill}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Click="PttBind_Click"/>
+      </Grid>
+    </Border>
+
+    <Border Margin="0,10,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916">
+      <Grid>
+        <StackPanel Margin="0,0,48,0">
+          <TextBlock Text="Launch with Windows" Foreground="#E8E2D6" FontSize="14"/>
+          <TextBlock Text="Start Sable when you sign in." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62"/>
+        </StackPanel>
+        <CheckBox x:Name="LaunchBox" Style="{StaticResource ScanCheck}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <Border Margin="0,10,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916">
+      <Grid>
+        <StackPanel Margin="0,0,48,0">
+          <TextBlock Text="Confirm actions" Foreground="#E8E2D6" FontSize="14"/>
+          <TextBlock Text="Ask before Sable runs a command or changes the PC." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" TextWrapping="Wrap"/>
+        </StackPanel>
+        <CheckBox x:Name="ConfirmBox" Style="{StaticResource ScanCheck}" IsChecked="True" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <Border Margin="0,10,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916">
+      <Grid>
+        <StackPanel Margin="0,0,48,0">
+          <TextBlock Text="Keep transcripts on this PC" Foreground="#E8E2D6" FontSize="14"/>
+          <TextBlock Text="Conversation notes stay local and are not uploaded." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" TextWrapping="Wrap"/>
+        </StackPanel>
+        <CheckBox x:Name="LocalBox" Style="{StaticResource ScanCheck}" IsChecked="True" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <Border Margin="0,18,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916">
+      <StackPanel>
+        <TextBlock Text="Updates" Foreground="#E8E2D6" FontSize="14"/>
+        <TextBlock Text="GitHub repo, owner/name. Releases supply Sable-win-x64.zip." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" TextWrapping="Wrap"/>
+        <TextBox x:Name="RepoBox" Margin="0,8,0,0" Padding="10,7" Background="#12110F" Foreground="#E8E2D6" BorderBrush="#3A3832" CaretBrush="#E8E2D6"/>
+        <TextBlock x:Name="UpdateStatus" Margin="0,8,0,0" FontSize="12" Foreground="#8C867C" TextWrapping="Wrap" Text="No check yet."/>
+        <Button Content="Check for updates" Style="{StaticResource GhostPill}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="CheckUpdates_Click"/>
+      </StackPanel>
+    </Border>
+
+    <Border Margin="0,10,0,0" Padding="14,10" CornerRadius="12" Background="#1A1916" BorderBrush="#3A3832" BorderThickness="1">
+      <Grid>
+        <StackPanel Margin="0,0,150,0">
+          <TextBlock Text="Delete setup data" Foreground="#E8E2D6" FontSize="14"/>
+          <TextBlock Text="Clears this profile and opens setup again." Margin="0,2,0,0" FontSize="12" Foreground="#6F6A62" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button Content="Delete"
+                Style="{StaticResource GhostPill}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Click="Delete_Click"/>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>
